@@ -25,6 +25,9 @@ fig_dt = 0.01
 t0 = 0
 t_end = 30
 m = 28
+omega = 7.2921159e-5
+Re = 6.371e6
+sigma = math.radians(41.15)
 
 #####################################################
 # The function describing the right and side of the equation
@@ -39,14 +42,14 @@ def F(t,V):
     vx = V[1]
     y  = V[2]
     vy = V[3]
-    #z = -math.sqrt(L^2-x^2-y^2)
-    #vz = z
-    #Eqx = 2*omega*math.cos(sigma)*vy+omega^2*Re*math.cos(sigma)*math.sin(sigma)-gamma/m*vx*vx
-    #Eqy = -2*omega*math.sin(sigma)*vz-2*omega*math.cos(sigma)*vx-gamma/m*vy*vy
+    z = -math.sqrt(L*L-x*x-y*y)
+    vz = z
+    Eqx = 2*omega*math.cos(sigma)*vy+omega*omega*Re*math.cos(sigma)*math.sin(sigma)-gamma/m*vx*vx
+    Eqy = -2*omega*math.sin(sigma)*vz-2*omega*math.cos(sigma)*vx-gamma/m*vy*vy
     eq[0] = vx
     eq[1] = -g/L*x-gamma*vx*vx
     eq[2] = vy
-    eq[3] = -1/(L^2+x^2+y^2)*y-gamma*vy*vy
+    eq[3] = -1/(L*L+x*x+y*y)*y-gamma*vy*vy
     
     return eq
 

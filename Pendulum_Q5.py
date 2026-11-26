@@ -43,13 +43,14 @@ def F(t,V):
     y  = V[2]
     vy = V[3]
     z = -math.sqrt(L*L-x*x-y*y)
-    vz = z
+    vz = (x*vx+y*vy)/math.sqrt(L*L-x*x-y*y)
     Eqx = 2*omega*math.cos(sigma)*vy+omega*omega*Re*math.cos(sigma)*math.sin(sigma)-gamma/m*vx*vx
     Eqy = -2*omega*math.sin(sigma)*vz-2*omega*math.cos(sigma)*vx-gamma/m*vy*vy
+    Eqz = 2*omega*math.sin(sigma)*vy-g-gamma/m*math.fabs(vz)*vz
     eq[0] = vx
-    eq[1] = -g/L*x-gamma*vx*vx
+    eq[1] = 1/(L*L+x*x+y*y)*(Eqx*(L*L+y*y-x*x)-2*Eqy*x*y-Eqz*x*z+x/(z*z)*((vx*y-vy*x)*(vx*y-vy*x)-L*L*(vx*vx+vy*vy)))
     eq[2] = vy
-    eq[3] = -1/(L*L+x*x+y*y)*y-gamma*vy*vy
+    eq[3] = 1/(L*L+x*x+y*y)*(Eqy*(L*L+x*x-y*y)-2*Eqx*x*y-Eqz*y*z+y/(z*z)*((vx*y-vy*x)*(vx*y-vy*x)-L*L*(vx*vx+vy*vy)))
     
     return eq
 

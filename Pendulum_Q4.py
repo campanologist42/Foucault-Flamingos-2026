@@ -20,7 +20,7 @@ L = 67              # length of the pendulum
 gamma_o_m = 0.01        # friction parameter divided by mass
 V0 = [1,0,0,0] # the initial condition [x0,vx0,y0,vy0] ********** My one line of changing things!!!
 #4.1 V0 = [1,0,0,0]
-
+#4.2 V0 = [1,0,0.1,0.1]
 dt = 0.001
 fig_dt = 0.01
 t0 = 0

@@ -65,7 +65,7 @@ if __name__ == "__main__":
 
   x_list = [val[0] for val in V_list]
   # Plot x[t]
-  plt.plot(t_list, x_list, label="($x_0$,$y_0$) = (1,1) \n ($\dot{x}_0$,$\dot{y}_0$) = (-0.1,0.1) \n $\gamma/m$ = 0.01")
+  plt.plot(t_list, x_list, label="($x_0$,$y_0$) = ("+str(V0[0])+","+str(V0[2])+") \n ($\dot{x}_0$,$\dot{y}_0$) = ("+str(V0[1])+","+str(V0[3])+") \n $\gamma/m$ = "+str(gamma_o_m))
   plt.legend(loc="upper left",framealpha=0.8, fontsize=14)
   plt.tick_params(axis='both', labelsize=14)
   plt.xlabel("t", fontsize=20)
@@ -106,7 +106,7 @@ if __name__ == "__main__":
 
   # Plot x,y trajectory
   y_list = [val[2] for val in V_list]
-  plt.plot(x_list, y_list, label="($x_0$,$y_0$) = (1,1) \n ($\dot{x}_0$,$\dot{y}_0$) = (-0.1,0.1) \n $\gamma/m$ = 0.01")
+  plt.plot(x_list, y_list, label="($x_0$,$y_0$) = ("+str(V0[0])+","+str(V0[2])+") \n ($\dot{x}_0$,$\dot{y}_0$) = ("+str(V0[1])+","+str(V0[3])+") \n $\gamma/m$ = "+str(gamma_o_m))
   plt.tick_params(axis='both', labelsize=14)
   plt.xlabel("x", fontsize=20)
   plt.ylabel("y", fontsize=20)

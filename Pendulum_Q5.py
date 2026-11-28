@@ -11,6 +11,7 @@ dvy/dt = -goL*y-gamma*vy*vy
 """
 import math
 
+import numpy
 import numpy as np
 import ODE_RK4 
 import matplotlib.pyplot as plt
@@ -19,11 +20,11 @@ import matplotlib.pyplot as plt
 g = 9.81
 L = 67        # L is the length of the pendulum
 gamma = 0.01      # friction parameter
-V0 = [1,0,0, 0.1] # the initial condition [x0,vx0,y0,vy0]
+V0 = [3,0,0, 0.1] # the initial condition [x0,vx0,y0,vy0]
 dt = 0.001
 fig_dt = 0.01
 t0 = 0
-t_end = 30
+t_end = 120
 m = 28
 omega = 7.2921159e-5
 Re = 6.371e6
@@ -43,9 +44,9 @@ def F(t,V):
     y  = V[2]
     vy = V[3]
     z = -math.sqrt(L*L-x*x-y*y)
-    vz = (x*vx+y*vy)/math.sqrt(L*L-x*x-y*y)
-    Eqx = 2*omega*math.cos(sigma)*vy+omega*omega*Re*math.cos(sigma)*math.sin(sigma)-gamma/m*vx*vx
-    Eqy = -2*omega*math.sin(sigma)*vz-2*omega*math.cos(sigma)*vx-gamma/m*vy*vy
+    vz = (x*vx+y*vy)/math.sqrt(L*L-x*x-y*y) #calculated from directly differentiating z
+    Eqx = 2*omega*math.cos(sigma)*vy+omega*omega*Re*math.cos(sigma)*math.sin(sigma)-gamma/m*math.fabs(vx)*vx
+    Eqy = -2*omega*math.sin(sigma)*vz-2*omega*math.cos(sigma)*vx-gamma/m*math.fabs(vy)*vy
     Eqz = 2*omega*math.sin(sigma)*vy-g-gamma/m*math.fabs(vz)*vz
     eq[0] = vx
     eq[1] = 1/(L*L+x*x+y*y)*(Eqx*(L*L+y*y-x*x)-2*Eqy*x*y-Eqz*x*z+x/(z*z)*((vx*y-vy*x)*(vx*y-vy*x)-L*L*(vx*vx+vy*vy)))
@@ -74,6 +75,12 @@ if __name__ == "__main__":
   # The code below gerenartes a number of graphs
 
   x_list = [val[0] for val in V_list]
+  y_list = [val[2] for val in V_list]
+  angle_1 = math.atan2(y_list[0], x_list[0])
+  angle_2 = math.atan2(y_list[len(x_list)-1], x_list[len(x_list)-1])
+  precession_angle = angle_2 - angle_1
+  print(precession_angle)
+
   # Plot x[t]
   plt.plot(t_list, x_list)
   plt.xlabel("t", fontsize=20)

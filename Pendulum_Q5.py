@@ -10,6 +10,7 @@ dvy/dt = -goL*y-gamma*vy*vy
 @author: Bernard
 """
 import math
+from inspect import unwrap
 
 import numpy
 import numpy as np
@@ -20,7 +21,8 @@ import matplotlib.pyplot as plt
 g = 9.81
 L = 67        # L is the length of the pendulum
 gamma = 0.01      # friction parameter
-V0 = [3,0,0, 0.1] # the initial condition [x0,vx0,y0,vy0]
+V0 = [3,0,0,0] # the initial condition [x0,vx0,y0,vy0]
+# last IC was changed from 0.1 to 0 to prevent ambiguity in oscillations because otherwise the pendulum would be spinning in an ellipse
 dt = 0.001
 fig_dt = 0.01
 t0 = 0
@@ -75,11 +77,21 @@ if __name__ == "__main__":
   # The code below gerenartes a number of graphs
 
   x_list = [val[0] for val in V_list]
+  dx_list = [val[1] for val in V_list]
   y_list = [val[2] for val in V_list]
-  angle_1 = math.atan2(y_list[0], x_list[0])
-  angle_2 = math.atan2(y_list[len(x_list)-1], x_list[len(x_list)-1])
+  dy_list = [val[3] for val in V_list]
+  r = numpy.sqrt(numpy.array(x_list)*numpy.array(x_list)+numpy.array(y_list)*numpy.array(y_list))
+  r_dot = (numpy.array(x_list)*numpy.array(dx_list)+numpy.array(y_list)*numpy.array(dy_list))/r
+  turning_points = numpy.where((r_dot[:-1] > 0) & (r_dot[1:] <= 0))[0]
+  angle_1 = numpy.arctan2(y_list[0], x_list[0])
+  angle_2 = numpy.arctan2(y_list[turning_points[-1]], x_list[turning_points[-1]])
   precession_angle = angle_2 - angle_1
-  print(precession_angle)
+  if precession_angle > numpy.pi / 2:
+      precession_angle -= numpy.pi
+  elif precession_angle < -numpy.pi / 2:
+      precession_angle += numpy.pi
+  print(precession_angle) #simulatied angle of precession
+  print(turning_points[-1] * fig_dt) #last value of t for theoretical angle calculation
 
   # Plot x[t]
   plt.plot(t_list, x_list)

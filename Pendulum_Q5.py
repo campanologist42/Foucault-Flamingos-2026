@@ -28,7 +28,7 @@ fig_dt = 0.01
 t0 = 0
 t_end = 120
 m = 28
-omega = 7.2921159e-5
+omega = 2*numpy.pi/86400
 Re = 6.371e6
 sigma = math.radians(41.15)
 
